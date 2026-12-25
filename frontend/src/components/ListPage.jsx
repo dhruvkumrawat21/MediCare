@@ -5,6 +5,7 @@ import { Calendar, Phone, Search, X } from 'lucide-react'
 
 
 import { API_BASE } from "../config/api";
+import { doctorFetch } from "../config/doctorSession";
 //helper functions 
 
 //this all functions are similar to the dashboard page 
@@ -324,7 +325,7 @@ const ListPage = () => {
         doctorId,
       )}`;
 
-      const res = await fetch(url);
+      const res = await doctorFetch(url);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(
@@ -367,7 +368,7 @@ const ListPage = () => {
     );
 
     try {
-      const res = await fetch(`${API_BASE}/api/appointments/${id}`, {
+      const res = await doctorFetch(`${API_BASE}/api/appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: backendStatus }),
@@ -417,7 +418,7 @@ const ListPage = () => {
     );
 
     try {
-      const res = await fetch(`${API_BASE}/api/appointments/${id}`, {
+      const res = await doctorFetch(`${API_BASE}/api/appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ date: newDate, time: time12 }),

@@ -1,5 +1,4 @@
 import express from "express";
-import { clerkMiddleware } from '@clerk/express'
 import cors from 'cors';
 import 'dotenv/config';
 import { urlencoded } from "body-parser";
@@ -8,6 +7,7 @@ import doctorRouter from "./routes/doctorRouter.js";
 import serviceRouter from "./routes/serviceRouter.js";
 import appointmentRouter from "./routes/appiontmentRouter.js";
 import serviceAppointmentRouter from "./routes/serviceAppointmentRouter.js";
+import chatRouter from "./routes/chatRouter.js";
 
 const app = express();
 const PORT = 4000;
@@ -36,7 +36,6 @@ app.use(cors(
         allowedHeaders: ["Content-Type", "Authorization"]
     }
 ));
-app.use(clerkMiddleware());
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ limit: "20mb", extended: true }));
 
@@ -52,6 +51,7 @@ app.use("/api/doctors", doctorRouter);
 app.use("/api/services", serviceRouter);
 app.use("/api/appointments", appointmentRouter);
 app.use("/api/service-appointments", serviceAppointmentRouter)
+app.use("/api/chat", chatRouter);
 
 app.get("/", (req, res) => {
     res.send("Api Working ");

@@ -7,7 +7,7 @@ import { AlertTriangle, Calendar, CheckCircle, Clock, Image, Plus, Trash2, XCirc
 import { useParams } from "react-router-dom";
 
 
-import { API_BASE } from "../config/api";
+import { API_BASE, adminFetch } from "../config/api";
 
 const AddService = () => {
     const { serviceId } = useParams();
@@ -309,7 +309,7 @@ const AddService = () => {
                 : `${API_BASE}/api/services`;
             const method = serviceId ? "PUT" : "POST";
 
-            const res = await fetch(url, { method, body: fd });
+            const res = await adminFetch(url, { method, body: fd });
             const data = await res.json().catch(() => null);
 
             if (!res.ok) {

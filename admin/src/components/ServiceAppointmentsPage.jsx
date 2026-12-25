@@ -3,7 +3,7 @@ import { serviceAppointmentsStyles } from '../assets/dummyStyles'
 import { CheckCircle, Loader2, SearchIcon, XCircle, XIcon, User, Phone, BadgeIndianRupee, Calendar, Clock } from 'lucide-react';
 
 
-import { API_BASE } from "../config/api";
+import { API_BASE, adminFetch } from "../config/api";
 //helper functions
 
 //to format the number 
@@ -290,7 +290,7 @@ const ServiceAppointmentsPage = () => {
     setError(null);
     try {
       const url = `${API_BASE}/api/service-appointments?limit=500`;
-      const res = await fetch(url);
+      const res = await adminFetch(url);
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(
@@ -388,7 +388,7 @@ const ServiceAppointmentsPage = () => {
     pushToast("Updating status", `Appointment #${id} → ${newStatus}`);
 
     try {
-      const res = await fetch(`${API_BASE}/api/service-appointments/${id}`, {
+      const res = await adminFetch(`${API_BASE}/api/service-appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
@@ -471,7 +471,7 @@ const ServiceAppointmentsPage = () => {
     );
 
     try {
-      const res = await fetch(`${API_BASE}/api/service-appointments/${id}`, {
+      const res = await adminFetch(`${API_BASE}/api/service-appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -547,7 +547,7 @@ const ServiceAppointmentsPage = () => {
     pushToast("Canceling", `Appointment #${id} is being canceled`);
 
     try {
-      const res = await fetch(
+      const res = await adminFetch(
         `${API_BASE}/api/service-appointments/${id}/cancel`,
         {
           method: "POST",

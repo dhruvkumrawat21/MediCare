@@ -92,22 +92,16 @@ export const getAppointments = async (req, res) => {
 //to getAppointment By Patient
 export const getAppointmentByPatient = async (req, res) => {
     try {
-        const queryCreatedBy = req.query.createdBy || null;
-        const clerkUserId = req.auth?.userId || null;
-        const resolvedCreatedBy = queryCreatedBy || clerkUserId || null;//priority decide krega jo id aa jae phele vo le lega 
-        //ydi queryCreatedBy h to chi aa jaega resolved createdBy me vrna clerkUserId or dono nhi rhe to null aa jaega 
-
-        console.log(`resolvedCreatedBY (query or req.auth.userId) : `, resolvedCreatedBy);
-
-        if (!resolvedCreatedBy && !req.query.mobile) {
+        //a patient can only see their own appointments
+        const clerkUserId = resolveClerkUserId(req);
+        if (!clerkUserId) {
             return res.status(401).json({   //401 means unauthorized person
                 success: false,
                 message: "Authentication required."
             });
         }
-        const filter = {};
-        if (resolvedCreatedBy) filter.createdBy = resolvedCreatedBy;
-        if (req.query.mobile) filter.mobile = req.query.mobile;
+        const filter = { createdBy: clerkUserId };
+        if (typeof req.query.mobile === "string") filter.mobile = req.query.mobile;
 
         const appointments = await Appointment.find(filter).sort({ date: 1, time: 1 }).lean();
         return res.json({ success: true, appointments });

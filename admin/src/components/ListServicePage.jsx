@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { serviceListStyles as s } from "../assets/dummyStyles";
 
-import { API_BASE } from "../config/api";
+import { API_BASE, adminFetch } from "../config/api";
 
 export default function ListServicePage() {
 
@@ -490,7 +490,7 @@ function sortSlotsForDisplay(slots = []) {
       }
 
       const id = editForm.id;
-      const res = await fetch(`${API_BASE}/api/services/${id}`, {
+      const res = await adminFetch(`${API_BASE}/api/services/${id}`, {
         method: "PUT",
         body: fd,
       });
@@ -542,7 +542,7 @@ function sortSlotsForDisplay(slots = []) {
     if (!window.confirm("Are you sure you want to remove this service?"))
       return;
     try {
-      const res = await fetch(`${API_BASE}/api/services/${id}`, {
+      const res = await adminFetch(`${API_BASE}/api/services/${id}`, {
         method: "DELETE",
       });
       const body = await res.json().catch(() => null);

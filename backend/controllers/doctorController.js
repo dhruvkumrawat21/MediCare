@@ -1,5 +1,6 @@
 import Doctor from "../models/Doctor.js";
 import { uploadToCloudinary, deleteFromCloudinary } from "../utils/cloudinary.js";
+import { hashPassword, isHashed, verifyPassword } from "../utils/password.js";
 import jwt from "jsonwebtoken"
 
 
@@ -96,7 +97,7 @@ export async function createDoctor(req, res) {
 
         const doc = new Doctor({
             email: emailLC,
-            password: body.password,
+            password: await hashPassword(body.password),
             name: body.name,
             specialization: body.specialization || "",
             imageUrl,
@@ -197,7 +198,7 @@ export const getDoctors = async (req, res) => {
                     }
                 }
             },
-            { $project: { appointments: 0 } },
+            { $project: { appointments: 0, password: 0 } },
             { $sort: { name: 1 } },
             { $skip: skip },
             { $limit: limit }
@@ -306,7 +307,7 @@ export async function updateDoctor(req, res) {
             existing.email = body.email.toLowerCase();
         }
 
-        if (body.password) existing.password = body.password;
+        if (body.password) existing.password = await hashPassword(body.password);
 
         await existing.save();
 
@@ -382,7 +383,7 @@ export async function toggleAvailability(req, res) {
 export async function doctorLogin(req, res) {
     try {
         const { email, password } = req.body || {};
-        if (!email || !password) return res.status(400).json({
+        if (typeof email !== "string" || typeof password !== "string" || !email || !password) return res.status(400).json({
             success: false,
             message: "Email and Passsword are required",
         })
@@ -392,10 +393,15 @@ export async function doctorLogin(req, res) {
             success: false,
             message: "Invalid credentails",
         })
-        if (doc.password != password) return res.status(401).json({
+        if (!(await verifyPassword(password, doc.password))) return res.status(401).json({
             success: false,
             message: " Invalid Credentials",
         })
+
+        //old plain password: save it as a hash now
+        if (!isHashed(doc.password)) {
+            await Doctor.updateOne({ _id: doc._id }, { password: await hashPassword(password) });
+        }
 
         const secret = process.env.JWT_SECRET
         if (!secret) return res.status(500).json({

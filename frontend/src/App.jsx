@@ -12,6 +12,7 @@ import DHome from './pages/DHome';
 import List from './doctor/List';
 import EditProfile from './doctor/EditProfile';
 import Appointments from './pages/Appointments';
+import ChatWidget from './components/ChatWidget';
 import { CircleChevronUp } from 'lucide-react';
 import VerifyPaymentPage from '../VerifyPaymentPage';
 import VerifyServicePaymentPage from '../VerifyServicePaymentPage';
@@ -98,6 +99,7 @@ const App = () => {
 
           </Routes>
       </div>
+    <ChatWidget />
     <ScrollButton />
   </>
   )

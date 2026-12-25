@@ -498,16 +498,13 @@ export const getServiceAppointmentStats = async (req, res) => {
 export const getServiceAppointmentByPatient = async (req, res) => {
     try {
         const clerkUserId = resolveClerkUserId(req);
-        const { createdBy, mobile } = req.query;
-        const resolveCreatedBy = createdBy || clerkUserId || null;
-        if (!resolveCreatedBy && !mobile) return res.json({
-            success: true,
-            data: []
+        //a patient can only see their own appointments
+        if (!clerkUserId) return res.status(401).json({
+            success: false,
+            message: "Authentication required."
         });
-        const filter = {};
-        if (resolveCreatedBy)
-            filter.createdBy = resolveCreatedBy;
-        if (mobile) filter.mobile = mobile;
+        const filter = { createdBy: clerkUserId };
+        if (typeof req.query.mobile === "string") filter.mobile = req.query.mobile;
 
         const list = await ServiceAppointment.find(filter).sort({ createdAt: -1 }).lean();
 

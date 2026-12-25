@@ -11,6 +11,15 @@
 
 ---
 
+## 🚀 Try the Demo
+
+- **Patient website:** [medicare-frontend-yi0l.onrender.com](https://medicare-frontend-yi0l.onrender.com)
+- **Doctor login:** open [the doctor login page](https://medicare-frontend-yi0l.onrender.com/doctor-admin/login) and use any email and password from [`doctors_entry.txt`](doctors_entry.txt). These are sample accounts, not real doctors.
+
+The site runs on a free server, so the first load can take about a minute.
+
+---
+
 ## 📌 Table of Contents
 
 1. [Executive Summary & Purpose](#-executive-summary--purpose)
@@ -531,6 +540,26 @@ MediCare/
 
 ---
 
+## 🤖 AI Assistant and Access Control
+
+**AI assistant (`POST /api/chat`)**
+- Gemini answers patient questions in English, Hindi or Hinglish, using only the doctors and services in the database.
+- The server checks every suggested id against the database, so the chat cannot show a doctor who does not exist.
+- It does not diagnose or suggest medicines. Messages that sound like an emergency get the 112 helpline without calling the AI.
+- Requests are rate limited, and the API key stays on the server.
+
+**Who can do what**
+
+| Role | Sign-in | Access |
+| :--- | :--- | :--- |
+| Admin | Clerk (admin app), email listed in `ADMIN_EMAILS` | Doctors, services and all appointments |
+| Doctor | Email and password, JWT | Own profile and own appointments |
+| Patient | Clerk (patient app) | Book, and see own appointments |
+
+Doctor passwords are stored as salted scrypt hashes.
+
+---
+
 ## 🔐 Environment Variables Configuration
 
 Create `.env` files in each respective directory based on the templates below:
@@ -546,6 +575,13 @@ MONGO_URI=mongodb+srv://<user>:<password>@<cluster>/MediCare
 # Clerk Authentication Keys
 CLERK_PUBLISHABLE_KEY=pk_test_your_clerk_publishable_key
 CLERK_SECRET_KEY=sk_test_your_clerk_secret_key
+
+# Admin access: secret key of the admin app's Clerk project, and who is an admin
+ADMIN_CLERK_SECRET_KEY=sk_test_your_admin_clerk_secret_key
+ADMIN_EMAILS=admin@example.com
+
+# AI assistant
+GEMINI_API_KEY=your_gemini_api_key
 
 # Cloudinary Media Storage
 CLOUDINARY_CLOUD_NAME=your_cloud_name

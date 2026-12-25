@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { dashboardStyles as s } from '../assets/dummyStyles'
 import { BadgeIndianRupee, CalendarRange, CheckCheck, CheckCircle, XCircle, Users, UserCheck, Search } from 'lucide-react';
-import { API_BASE } from "../config/api";
+import { API_BASE, adminFetch } from "../config/api";
 const PATIENT_COUNT_API = `${API_BASE}/api/appointments/paitents/count`; 
 
 
@@ -142,7 +142,7 @@ const DashboardPage = () =>
         async function loadPatientCount() {
         setPatientCountLoading(true);
         try {
-            const res = await fetch(PATIENT_COUNT_API);
+            const res = await adminFetch(PATIENT_COUNT_API);
             if (!res.ok) {
             console.warn("Patient count fetch failed:", res.status);
             if (mounted) setPatientCount(0);

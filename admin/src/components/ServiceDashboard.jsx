@@ -55,7 +55,7 @@ function normalizeService(doc)
 }
 
 
-import { API_BASE } from "../config/api";
+import { API_BASE, adminFetch } from "../config/api";
 
 const ServiceDashboard = ({ services: servicesProp = null }) => {
     const [services, setServices] = useState(
@@ -99,7 +99,7 @@ const ServiceDashboard = ({ services: servicesProp = null }) => {
         }
 
         const url = `${API_BASE}/api/service-appointments/stats/summary`;
-        const res = await fetch(url, buildFetchOptions());
+        const res = await adminFetch(url, buildFetchOptions());
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
           throw new Error(

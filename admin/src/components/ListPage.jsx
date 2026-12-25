@@ -84,7 +84,7 @@ function getSortedScheduleDates(scheduleLike)
 }
 
 
-import { API_BASE } from "../config/api";
+import { API_BASE, adminFetch } from "../config/api";
 
 const ListPage = () => 
 {
@@ -194,7 +194,7 @@ const ListPage = () =>
         if (!ok) return;
         try 
         {
-            const res = await fetch(`${API_BASE}/api/doctors/${id}`, {
+            const res = await adminFetch(`${API_BASE}/api/doctors/${id}`, {
                 method: "DELETE",
             });
             const body = await res.json().catch(() => null);

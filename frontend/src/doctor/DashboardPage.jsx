@@ -11,6 +11,7 @@ import {
 import { dashboardStyles } from "../assets/dummyStyles";
 
 import { API_BASE } from "../config/api";
+import { doctorFetch } from "../config/doctorSession";
 
 //date with time
 function parseDateTime(date, time) {
@@ -177,7 +178,7 @@ export default function DashboardPage({ apiBase }) {
       const url = `${basePath}`;
       console.log(url);
 
-      const res = await fetch(url);
+      const res = await doctorFetch(url);
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -243,7 +244,7 @@ export default function DashboardPage({ apiBase }) {
     );
 
     try {
-      const res = await fetch(`${API}/api/appointments/${id}`, {
+      const res = await doctorFetch(`${API}/api/appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: backendStatus }),
@@ -298,7 +299,7 @@ export default function DashboardPage({ apiBase }) {
     );
 
     try {
-      const res = await fetch(`${API}/api/appointments/${id}`, {
+      const res = await doctorFetch(`${API}/api/appointments/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ date: newDate, time: time12 }),

@@ -1,23 +1,23 @@
 import express from "express";
-import { clerkMiddleware, requireAuth } from "@clerk/express";
 
 import { cancelAppointment, confirmPayment, createAppointment, getAppointmentByDoctor, getAppointmentByPatient, getAppointments, getRegisterUserCount, getStats, updateAppointment } from "../controllers/appointmentController.js";
+import { adminOnly, adminOrAppointmentDoctor, adminOrSameDoctor, patientOnly } from "../middlewares/access.js";
 
 const appointmentRouter = express.Router();
 
-appointmentRouter.get("/", getAppointments);
+appointmentRouter.get("/", adminOnly, getAppointments);
 appointmentRouter.get("/confirm", confirmPayment);
-appointmentRouter.get("/stats/summary", getStats);
+appointmentRouter.get("/stats/summary", adminOnly, getStats);
 
 
 //authentic Routes
-appointmentRouter.post('/', clerkMiddleware(), requireAuth(), createAppointment);
-appointmentRouter.get("/me", clerkMiddleware(), requireAuth(), getAppointmentByPatient);
+appointmentRouter.post('/', patientOnly, createAppointment);
+appointmentRouter.get("/me", patientOnly, getAppointmentByPatient);
 
-appointmentRouter.get("/doctor/:doctorId", getAppointmentByDoctor);
+appointmentRouter.get("/doctor/:doctorId", adminOrSameDoctor, getAppointmentByDoctor);
 
-appointmentRouter.post("/:id/cancel", cancelAppointment);
-appointmentRouter.get('/paitents/count', getRegisterUserCount);
-appointmentRouter.put("/:id", updateAppointment);
+appointmentRouter.post("/:id/cancel", adminOrAppointmentDoctor, cancelAppointment);
+appointmentRouter.get('/paitents/count', adminOnly, getRegisterUserCount);
+appointmentRouter.put("/:id", adminOrAppointmentDoctor, updateAppointment);
 
 export default appointmentRouter;

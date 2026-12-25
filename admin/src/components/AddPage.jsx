@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { doctorDetailStyles as s} from '../assets/dummyStyles'
 import { Calendar, CheckCircle, Eye, EyeClosed, Plus, Trash2, User, XCircle } from 'lucide-react';
-import { API_BASE } from '../config/api';
+import { API_BASE, adminFetch } from '../config/api';
 
 
 
@@ -241,7 +241,7 @@ const AddPage = () => {
 
             if (form.imageFile) fd.append("image", form.imageFile);
 
-            const res = await fetch(`${API_BASE}/api/doctors`, {
+            const res = await adminFetch(`${API_BASE}/api/doctors`, {
                 method: "POST",
                 body: fd,
             });

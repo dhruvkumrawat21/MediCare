@@ -4,7 +4,8 @@ import Hero from './pages/Hero'
 import Home from './pages/Home'
 import { Contact} from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useUser } from '@clerk/react'
+import { useAuth, useUser } from '@clerk/react'
+import { setTokenReader } from './config/api'
 import Add from './pages/Add' 
 import List from './pages/List'
 import Appointment from './pages/Appointment'
@@ -36,6 +37,9 @@ function RequireAuth({children})
 };
 
 const App = () => {
+  const { getToken } = useAuth();
+  setTokenReader(getToken);
+
   return (
     <Routes>
       <Route path="/" element={<Hero/>}/>
