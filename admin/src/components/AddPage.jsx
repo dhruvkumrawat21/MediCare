@@ -332,7 +332,7 @@ const AddPage = () => {
             <div className={s.maxWidthContainer + " " + s.formContainer}>
                 <form onSubmit={handleAdd} className={s.formGrid}>
                     <div className="md:col-span-2">
-                        <label className={s.label}>Upload Profle Image</label>
+                        <label className={s.label}>Upload Profile Image</label>
                         <div className="flex flex-wrap items-center gap-4">
                             <input type="file" ref={fileInputRef} accept="image/*" onChange={handleImage} className={s.fileInput}/>
                             {form.imagePreview && (
@@ -346,7 +346,7 @@ const AddPage = () => {
                         </div>
                     </div>
                     <input className={s.inputBase} 
-                    placeholder="Full Nmae"
+                    placeholder="Full Name"
                     value={form.name} 
                     onChange={(e)=>setForm({...form,name:e.target.value})}
                     />

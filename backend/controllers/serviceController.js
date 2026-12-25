@@ -1,3 +1,4 @@
+import { withUpcomingSlots } from "../utils/upcomingSlots.js";
 import Service from "../models/Service.js";
 import { uploadToCloudinary, deleteFromCloudinary } from "../utils/cloudinary.js";
 
@@ -119,7 +120,7 @@ export async function getServices(req, res) {
             .lean();
         return res.status(200).json({
             success: true,
-            data: list
+            data: list.map((service) => ({ ...service, slots: withUpcomingSlots(service.slots) }))
         })
     }
     catch (error) {
@@ -144,7 +145,7 @@ export async function getServiceById(req, res) {
 
         return res.status(200).json({
             success: true,
-            data: service
+            data: { ...service, slots: withUpcomingSlots(service.slots) }
         })
     }
     catch (error) {

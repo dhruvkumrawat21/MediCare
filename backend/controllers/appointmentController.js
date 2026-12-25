@@ -170,7 +170,7 @@ export const createAppointment = async (req, res) => {
         if (existingBooking) {
             return res.status(409).json({
                 success: false,
-                message: "You have already amd appointment with this doctor at the selected slot."
+                message: "You already have an appointment with this doctor at the selected slot."
             });
         }
 

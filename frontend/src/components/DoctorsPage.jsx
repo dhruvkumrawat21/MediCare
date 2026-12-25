@@ -163,7 +163,7 @@ const DoctorsPage = () => {
                 <div className={doctorsPageStyles.headerContainer}>
                     <h1 className={doctorsPageStyles.headerTitle}>Our Medical Experts</h1>
                     <p className={doctorsPageStyles.headerSubtitle}>
-                        Find your ideal dcotor by name or specialization 
+                        Find your ideal doctor by name or specialization 
                     </p>
                 </div>
                 <div className={doctorsPageStyles.searchContainer}>

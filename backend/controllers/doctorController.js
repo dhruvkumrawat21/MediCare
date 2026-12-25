@@ -1,5 +1,6 @@
 import Doctor from "../models/Doctor.js";
 import { uploadToCloudinary, deleteFromCloudinary } from "../utils/cloudinary.js";
+import { withUpcomingSlots } from "../utils/upcomingSlots.js";
 import { hashPassword, isHashed, verifyPassword } from "../utils/password.js";
 import jwt from "jsonwebtoken"
 
@@ -217,7 +218,7 @@ export const getDoctors = async (req, res) => {
             appointmentsCanceled: d.appointmentsCanceled || 0,
             earnings: d.earnings || 0,
             availability: d.availability ?? "Available",
-            schedule: (d.schedule && typeof d.schedule === "object") ? d.schedule : {},
+            schedule: withUpcomingSlots(d.schedule),
             patients: d.patients ?? "",
             rating: d.rating ?? 0,
             about: d.about ?? "",
@@ -250,7 +251,7 @@ export async function getDoctorById(req, res) {
         }
         return res.json({
             success: true,
-            data: normalizeDocForClient(doc),
+            data: normalizeDocForClient({ ...doc, schedule: withUpcomingSlots(doc.schedule) }),
         });
     }
     catch (err) {
@@ -385,13 +386,13 @@ export async function doctorLogin(req, res) {
         const { email, password } = req.body || {};
         if (typeof email !== "string" || typeof password !== "string" || !email || !password) return res.status(400).json({
             success: false,
-            message: "Email and Passsword are required",
+            message: "Email and Password are required",
         })
 
         const doc = await Doctor.findOne({ email: email.toLowerCase() }).select("+password");
         if (!doc) return res.status(401).json({
             success: false,
-            message: "Invalid credentails",
+            message: "Invalid credentials",
         })
         if (!(await verifyPassword(password, doc.password))) return res.status(401).json({
             success: false,

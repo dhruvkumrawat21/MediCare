@@ -1126,7 +1126,7 @@ export const doctorDetailStyles = {
 
 export const navbarStylesDr = {
   // Main navbar
-  navContainer: "fixed top-8 left-1/2 -translate-x-1/2 z-50 w-full md:max-w-2xl lg:max-w-4xl px-4 py-0 rounded-full bg-white/80 backdrop-blur-md border border-emerald-100 shadow-2xl flex items-center justify-between gap-3 font-serif transition-all duration-300 hover:shadow-emerald-200/80 hover:-translate-y-0.5",
+  navContainer: "absolute top-8 left-1/2 -translate-x-1/2 z-50 w-full md:max-w-2xl lg:max-w-4xl px-4 py-0 rounded-full bg-white/80 backdrop-blur-md border border-emerald-100 shadow-2xl flex items-center justify-between gap-3 font-serif transition-all duration-300 hover:shadow-emerald-200/80 hover:-translate-y-0.5",
 
   // Left brand section
   leftBrand: "flex items-center gap-3",
@@ -1162,7 +1162,7 @@ export const navbarStylesDr = {
 
   // Mobile/tablet menu
   mobileMenuContainer: (isOpen) =>
-    `lg:hidden fixed top-30 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-white/95 backdrop-blur-md border border-emerald-100 rounded-2xl shadow-lg transform origin-top transition-all duration-200 ${isOpen ? "scale-100 opacity-100 translate-y-0" : "scale-95 opacity-0 -translate-y-2 pointer-events-none"}`,
+    `lg:hidden absolute top-30 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-white/95 backdrop-blur-md border border-emerald-100 rounded-2xl shadow-lg transform origin-top transition-all duration-200 ${isOpen ? "scale-100 opacity-100 translate-y-0" : "scale-95 opacity-0 -translate-y-2 pointer-events-none"}`,
 
   mobileMenuContent: "flex flex-col p-3 gap-2",
 
@@ -1243,7 +1243,7 @@ export const listPageStyles = {
   phoneContainer: "text-sm text-emerald-700 flex items-center gap-2",
   phoneIcon: "w-4 h-4",
   phoneNumber: "truncate",
-  statusContainer: "flex items-center gap-2 w-full mt-2 justify-start",
+  statusContainer: "flex items-center gap-2 w-full mt-2 justify-between",
 
   // Status badge
   statusBadgeBase: "px-3 py-1 rounded-full text-xs font-semibold",
@@ -1259,16 +1259,16 @@ export const listPageStyles = {
   statusSelectDisabled: "bg-gray-50 text-gray-400 cursor-not-allowed border-gray-200",
 
   // Reschedule button container
-  rescheduleContainer: "mt-4",
-  rescheduleButton: "text-sm px-3 py-1 rounded-full border transition",
+  rescheduleContainer: "mt-3",
+  rescheduleButton: "w-full text-sm px-3 py-1.5 rounded-full border transition",
   rescheduleButtonEnabled: "bg-white text-emerald-800 border-emerald-200 hover:shadow-sm",
   rescheduleButtonDisabled: "bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed",
 
   // Reschedule form
-  rescheduleForm: "flex flex-col md:flex-col items-end gap-2 w-full",
-  dateInput: "text-sm px-3 py-2 rounded-full border border-emerald-200 bg-white w-full md:w-40",
-  timeInput: "text-sm px-3 py-2 rounded-full border border-emerald-200 bg-white w-full md:w-36",
-  rescheduleButtons: "flex gap-2",
+  rescheduleForm: "flex flex-col items-stretch gap-2 w-full",
+  dateInput: "text-sm px-3 py-2 rounded-full border border-emerald-200 bg-white w-full",
+  timeInput: "text-sm px-3 py-2 rounded-full border border-emerald-200 bg-white w-full",
+  rescheduleButtons: "grid grid-cols-2 gap-2",
   saveButton: "text-sm px-3 py-2 rounded-full bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition",
   cancelButton: "text-sm px-3 py-2 rounded-full border border-emerald-200 bg-white text-emerald-800 hover:shadow-sm transition"
 };
@@ -1496,7 +1496,7 @@ export const dashboardStyles = {
   // Card footer
   cardFooter: "flex flex-col items-end gap-2",
   feeText: "text-sm sm:text-base text-emerald-800 font-medium",
-  statusContainer: "flex items-center gap-2",
+  statusContainer: "flex items-center gap-2 w-full justify-between",
 
   // Show more button
   showMoreContainer: "mt-4 flex justify-center",
@@ -1516,15 +1516,15 @@ export const dashboardStyles = {
   statusSelectDisabled: "bg-gray-50 text-gray-400 cursor-not-allowed border-gray-200",
 
   // Reschedule button
-  rescheduleButton: "text-xs px-3 py-1 rounded-full border transition",
+  rescheduleButton: "w-full text-xs sm:text-sm px-3 py-1.5 rounded-full border transition",
   rescheduleButtonEnabled: "bg-white text-emerald-800 border-emerald-200 hover:shadow-sm",
   rescheduleButtonDisabled: "bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed",
 
   // Reschedule form
-  rescheduleForm: "flex flex-col items-end gap-2 w-full",
-  rescheduleDateInput: "text-xs px-3 py-2 rounded-full border border-emerald-200 bg-white w-full md:w-48 lg:w-56",
-  rescheduleTimeInput: "text-xs px-3 py-2 rounded-full border border-emerald-200 bg-white w-full md:w-48 lg:w-56",
-  rescheduleButtons: "flex gap-2",
+  rescheduleForm: "flex flex-col items-stretch gap-2 w-full",
+  rescheduleDateInput: "text-xs px-3 py-2 rounded-full border border-emerald-200 bg-white w-full",
+  rescheduleTimeInput: "text-xs px-3 py-2 rounded-full border border-emerald-200 bg-white w-full",
+  rescheduleButtons: "grid grid-cols-2 gap-2",
   saveButton: "text-xs px-3 py-2 rounded-full bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition",
   cancelButton: "text-xs px-3 py-2 rounded-full border border-emerald-200 bg-white text-emerald-800 hover:shadow-sm transition"
 };

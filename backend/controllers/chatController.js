@@ -1,6 +1,7 @@
 import Doctor from "../models/Doctor.js";
 import Service from "../models/Service.js";
 import { askGemini } from "../utils/gemini.js";
+import { todayInIndia, withUpcomingSlots } from "../utils/upcomingSlots.js";
 
 const MAX_TEXT = 500;
 const MAX_HISTORY = 8;
@@ -67,8 +68,8 @@ export function readMessages(input) {
 }
 
 function upcomingDates(schedule) {
-    const today = new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10); //India time
-    return Object.entries(schedule || {})
+    const today = todayInIndia();
+    return Object.entries(withUpcomingSlots(schedule))
         .filter(([date, slots]) => date >= today && Array.isArray(slots) && slots.length)
         .map(([date]) => date)
         .sort()

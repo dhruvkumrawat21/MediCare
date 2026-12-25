@@ -515,7 +515,7 @@ const AppointmentPage = () => {
                             </p>
                             <div className={cardStyles.badgesContainer}>
                                 <PaymentBadge payment={item.payment}/>
-                                <StatusBadge status={item.status}/>
+                                <StatusBadge itemStatus={item.status}/>
                             </div>
 
                             {item.status === "Rescheduled" && item.rescheduledTo ? (

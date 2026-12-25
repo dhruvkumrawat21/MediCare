@@ -25,9 +25,9 @@ const Banner = () => {
                             </div>
                             <div className={bannerStyles.titleContainer}>
                                 <h1 className={bannerStyles.title}>
-                                    MediCare
+                                    Medi
                                     <span className={bannerStyles.titleGradient}>
-                                        Care+
+                                        Care
                                     </span>
                                 </h1>
                                 {/* stars */}

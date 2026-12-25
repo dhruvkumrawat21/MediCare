@@ -38,7 +38,7 @@ const DoctorNavbar = () => {
                 </div>
 
                 <div className={navbarStylesDr.brandTextContainer}>
-                    <div className={navbarStylesDr.brandTitle}>MedTek</div>
+                    <div className={navbarStylesDr.brandTitle}>MediCare</div>
                     <div className={navbarStylesDr.brandSubtitle}>
                         Healthcare Solutions 
                     </div>
@@ -73,6 +73,7 @@ const DoctorNavbar = () => {
 
             <div className={navbarStylesDr.rightActions}>
                 <button onClick={() => {
+                    localStorage.removeItem("doctorToken_v1");
                     window.location.href = '/doctor-admin/login'
                 }} className={navbarStylesDr.logoutButtonDesktop}>
                     <LogOut size={16}/>
@@ -109,6 +110,7 @@ const DoctorNavbar = () => {
                 ))}
                 <button onClick={() => {
                         setOpen(false);
+                        localStorage.removeItem("doctorToken_v1");
                         window.location.href= "/doctor-admin/login";
                     }} className={navbarStylesDr.mobileLogoutButton}
                 >

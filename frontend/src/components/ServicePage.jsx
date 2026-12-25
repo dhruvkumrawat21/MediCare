@@ -207,7 +207,7 @@ const ServicePage = ({previewCount=9999}) =>
                   shown.map((s) => <ServiceCard key={s.id || s.name} service={s}/>)
                 ) : (
                   <div className={servicePageStyles.emptyState}>
-                    No Services Availabe.
+                    No Services Available.
                   </div>
                 )}
             </section>

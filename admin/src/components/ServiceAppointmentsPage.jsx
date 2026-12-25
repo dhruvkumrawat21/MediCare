@@ -814,7 +814,7 @@ const ServiceAppointmentsPage = () => {
         </div>
         <div className={serviceAppointmentsStyles.legendItem}>
           <div className={`${serviceAppointmentsStyles.legendDot} bg-emerald-400`}/>{" "}
-          <span>Cnfirmed</span>
+          <span>Confirmed</span>
         </div>
         <div className={serviceAppointmentsStyles.legendItem}>
           <div className={`${serviceAppointmentsStyles.legendDot} bg-red-400`}/>{" "}

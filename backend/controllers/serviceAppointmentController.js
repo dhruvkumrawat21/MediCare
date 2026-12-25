@@ -248,13 +248,13 @@ export const confirmServicePayment = async (req, res) => {
         if (!session_id) {
             return res.status(400).json({
                 success: false,
-                messsage: "Session Id is required"
+                message: "Session Id is required"
             })
         };
         if (!stripe) {
             return res.status(500).json({
                 success: false,
-                message: "Stripe not Cofigured"
+                message: "Stripe not Configured"
             });
         };
 
@@ -272,7 +272,7 @@ export const confirmServicePayment = async (req, res) => {
         if (!session) {
             return res.status(404).json({
                 success: false,
-                message: "Invalid Sesssion"
+                message: "Invalid Session"
             })
         };
         if (session.payment_status !== "paid") {

@@ -493,7 +493,7 @@ export default function DashboardPage({ apiBase }) {
                       />
                     </div>
 
-                    <div className="mt-2 w-full">
+                    <div className="w-full">
                       <RescheduleButton
                         appointment={a}
                         onReschedule={(newDate, newTime) =>
@@ -679,7 +679,7 @@ function RescheduleButton({ appointment, onReschedule }) {
   return (
     <div className="w-full">
       {!editing ? (
-        <div className="flex justify-end">
+        <div className="w-full">
           <button
             onClick={() => setEditing(true)}
             disabled={terminal}

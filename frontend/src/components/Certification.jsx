@@ -62,7 +62,7 @@ const Certification = () => {
                 <div className={certificationStyles.badgeContainer}>
                     <div className={certificationStyles.badgeDot}></div>
                         <span className={certificationStyles.badgeText}>
-                            OFFICIALY CERTIFIED
+                            OFFICIALLY CERTIFIED
                         </span>
                     </div>
                 </div>

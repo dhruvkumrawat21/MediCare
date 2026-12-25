@@ -42,7 +42,7 @@ const Hero = ({role = "admin", userName="Doctor"}) => {
 
                     <div className={heroStyles.infoCards.card}>
                       <h3 className={heroStyles.infoCards.cardTitle}>
-                        Real-time Managment
+                        Real-time Management
                       </h3>
                       <p className={heroStyles.infoCards.cardText}>
                         Monitor hospital activity and patient flow
@@ -53,7 +53,7 @@ const Hero = ({role = "admin", userName="Doctor"}) => {
                         Medical Dashboard
                       </h3>
                       <p className={heroStyles.infoCards.cardText}>
-                        Clean, fast, and Doctor-frienddly interface.
+                        Clean, fast, and doctor-friendly interface.
                       </p>
                     </div>
                   </div>

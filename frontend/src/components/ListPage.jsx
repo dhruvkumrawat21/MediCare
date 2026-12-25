@@ -261,7 +261,7 @@ function RescheduleButton({ appointment, onReschedule }) {
   return (
     <div className="w-full">
       {!editing ? (
-        <div className="flex justify-end">
+        <div className="w-full">
           <button
             onClick={() => setEditing(true)}
             disabled={terminal}
@@ -477,7 +477,7 @@ const ListPage = () => {
             <div>
                 <h1 className={listPageStyles.headerTitle}>All Appointments</h1>
                 <p className={listPageStyles.headerSubtitle}>
-                    Latestat top - search by patient name 
+                    Latest at top - search by patient name 
                 </p>
             </div>
             <div className={listPageStyles.searchFilterContainer}>
