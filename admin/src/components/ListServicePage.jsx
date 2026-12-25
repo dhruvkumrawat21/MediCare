@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import { serviceListStyles as s } from "../assets/dummyStyles";
 
+import { API_BASE } from "../config/api";
+
 export default function ListServicePage() {
-  const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
 
   const [services, setServices] = useState([]);
   const [openDetails, setOpenDetails] = useState({});

@@ -55,7 +55,7 @@ function normalizeService(doc)
 }
 
 
-const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
+import { API_BASE } from "../config/api";
 
 const ServiceDashboard = ({ services: servicesProp = null }) => {
     const [services, setServices] = useState(

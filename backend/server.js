@@ -15,6 +15,9 @@ const PORT = 4000;
 const allowedOrigins = [
     "https://medicare-frontend-yi0l.onrender.com",
     "https://medicare-admin-4ccd.onrender.com",
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:3000",
 ]
 
 

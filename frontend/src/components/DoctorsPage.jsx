@@ -16,8 +16,9 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { API_BASE } from "../config/api";
+
 const DoctorsPage = () => {
-    const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
     const [allDoctors, setAllDoctors] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");

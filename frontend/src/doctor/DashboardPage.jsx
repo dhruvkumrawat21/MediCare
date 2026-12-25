@@ -10,8 +10,7 @@ import {
 } from "lucide-react";
 import { dashboardStyles } from "../assets/dummyStyles";
 
-//backend url
-const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
+import { API_BASE } from "../config/api";
 
 //date with time
 function parseDateTime(date, time) {

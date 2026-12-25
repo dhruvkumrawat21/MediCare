@@ -5,7 +5,7 @@ import { Bell, CalendarDays, CheckCircle, Clock, CreditCard, Wallet, XCircle } f
 import { useAuth, useUser } from '@clerk/clerk-react';
 import { Toaster } from 'react-hot-toast';
 
-const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
+import { API_BASE } from "../config/api";
 const API = axios.create({baseURL:API_BASE})
 
 

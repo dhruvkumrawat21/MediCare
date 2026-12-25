@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { dashboardStyles as s } from '../assets/dummyStyles'
 import { BadgeIndianRupee, CalendarRange, CheckCheck, CheckCircle, XCircle, Users, UserCheck, Search } from 'lucide-react';
-const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
+import { API_BASE } from "../config/api";
 const PATIENT_COUNT_API = `${API_BASE}/api/appointments/paitents/count`; 
 
 

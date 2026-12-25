@@ -7,10 +7,10 @@ import { AlertTriangle, Calendar, CheckCircle, Clock, Image, Plus, Trash2, XCirc
 import { useParams } from "react-router-dom";
 
 
+import { API_BASE } from "../config/api";
+
 const AddService = () => {
     const { serviceId } = useParams();
-
-    const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
     //all use state variables 
     const fileRef = useRef(null);
     const [imagePreview, setImagePreview] = useState(null);

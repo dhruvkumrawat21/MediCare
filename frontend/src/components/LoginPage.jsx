@@ -9,8 +9,9 @@ import { ArrowLeft } from 'lucide-react';
 
 const STORAGE_KEY = "doctorToken_v1";
 
+import { API_BASE } from "../config/api";
+
 const LoginPage = () => {
-    const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
     const [formData, setFormData] = useState({ email: "", password: "" });
     const [busy, setBusy] = useState(false);
     const navigate = useNavigate();

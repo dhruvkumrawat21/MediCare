@@ -29,14 +29,13 @@
 7. [Repository & Project Structure](#-repository--project-structure)
 8. [Environment Variables Configuration](#-environment-variables-configuration)
 9. [Step-by-Step Installation & Local Setup](#-step-by-step-installation--local-setup)
-10. [Presentation & Viva Talking Points](#-presentation--viva-talking-points)
-11. [License & Author](#-license--author)
+10. [License & Author](#-license--author)
 
 ---
 
 ## 🌟 Executive Summary & Purpose
 
-**MediCare** is an enterprise-ready, full-stack healthcare automation ecosystem built using the **MERN** architecture (*MongoDB, Express.js, React, Node.js*). 
+**MediCare** is a full-stack healthcare appointment platform built using the **MERN** architecture (*MongoDB, Express.js, React, Node.js*). 
 
 ### 🎯 What Problem Does MediCare Solve?
 Traditional clinical management suffers from fragmented scheduling, long waiting queues, manual error-prone ledger bookings, and disconnected communication between patients, physicians, and administrative staff.
@@ -541,6 +540,9 @@ Create `.env` files in each respective directory based on the templates below:
 # Server Port
 PORT=4000
 
+# MongoDB connection string
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster>/MediCare
+
 # Clerk Authentication Keys
 CLERK_PUBLISHABLE_KEY=pk_test_your_clerk_publishable_key
 CLERK_SECRET_KEY=sk_test_your_clerk_secret_key
@@ -624,30 +626,6 @@ npm install
 npm run dev
 ```
 > Admin Portal will launch at `http://localhost:5174` (or assigned Vite port).
-
----
-
-## 🎤 Presentation & Viva Talking Points
-
-When explaining or demonstrating **MediCare** to professors, recruiters, or clients, highlight the following architectural and engineering strengths:
-
-1. **Enterprise 3-Tier Multi-Role Ecosystem**:
-   - Instead of a simple monolithic booking script, MediCare separates concerns into three distinct roles (**Patient**, **Doctor**, and **Administrator**), each with dedicated views, security models, and tailored features.
-
-2. **Zero-Collision Dynamic Scheduling Engine**:
-   - The backend checks for slot collisions and duplicate booking attempts in real-time, preventing two patients from booking the same doctor or service simultaneously.
-
-3. **Hybrid Authentication Architecture**:
-   - Demonstrates dual security proficiency: utilizes **Clerk SDK** for modern SSO / Social patient authentication and **custom stateless JWT Bearer Tokens** with password hashing for doctor access.
-
-4. **Production-Grade Payment Pipeline with Stripe**:
-   - Uses server-side checkout session creation, client redirection, and signature verification with redirect callbacks (`/appointment/success`) to prevent payment tampering.
-
-5. **Cloud-Native Media Management**:
-   - Profile images and service banners are processed via Multer, streamed to **Cloudinary**, and the old images are automatically purged using `public_id` tracking to prevent orphan storage waste.
-
-6. **Advanced MongoDB Aggregations**:
-   - The `/api/doctors` endpoint utilizes MongoDB `$lookup`, `$filter`, `$map`, and `$sum` aggregation pipelines to dynamically compute doctor earnings, completed appointment totals, and cancellation metrics in a single database round-trip.
 
 ---
 

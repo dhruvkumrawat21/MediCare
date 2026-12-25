@@ -107,9 +107,10 @@ const ServiceCard = ({ service }) => {
   );
 };
 
+import { API_BASE } from "../config/api";
+
 const ServicePage = ({previewCount=9999}) => 
 {
-  const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

@@ -84,9 +84,10 @@ function getSortedScheduleDates(scheduleLike)
 }
 
 
+import { API_BASE } from "../config/api";
+
 const ListPage = () => 
 {
-    const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
 
     const [doctors, setDoctors] = useState([]);
     const [expanded, setExpanded] = useState(null);

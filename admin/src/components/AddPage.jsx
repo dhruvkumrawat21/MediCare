@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { doctorDetailStyles as s} from '../assets/dummyStyles'
 import { Calendar, CheckCircle, Eye, EyeClosed, Plus, Trash2, User, XCircle } from 'lucide-react';
+import { API_BASE } from '../config/api';
 
 
 
@@ -240,9 +241,7 @@ const AddPage = () => {
 
             if (form.imageFile) fd.append("image", form.imageFile);
 
-            const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
-
-            const res = await fetch(`${API_BASE}/doctors`, {
+            const res = await fetch(`${API_BASE}/api/doctors`, {
                 method: "POST",
                 body: fd,
             });

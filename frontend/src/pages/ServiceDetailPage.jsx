@@ -12,8 +12,8 @@ import { useAuth } from "@clerk/clerk-react";
 import toast, { Toaster } from "react-hot-toast";
 import { serviceDetailStyles, iconSize } from "../assets/dummyStyles";
 
-// backend url
-const DEFAULT_HOST = "https://medicare-backend-xfn2.onrender.com/api".replace(/\/$/, "");
+import { API_BASE } from "../config/api";
+const DEFAULT_HOST = API_BASE;
 
 export default function ServiceDetail() {
   const { id } = useParams();

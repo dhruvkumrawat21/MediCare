@@ -6,8 +6,9 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, Medal, MousePointer2Off } from 'lucide-react';
 
 
+import { API_BASE } from '../config/api';
+
 const HomeDoctors = ({previewCount=8}) => {
-    const API_BASE = "https://medicare-backend-xfn2.onrender.com/api";
     const [doctors, setDoctors] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(""); 
